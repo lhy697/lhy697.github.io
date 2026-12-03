@@ -1,0 +1,12 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import Article from '../../layouts/Article.astro';
+export async function getStaticPaths() {
+  const entries = (await getCollection('notes')).sort((a, b) => +b.data.date - +a.data.date);
+  return entries.map((entry, i) => ({ params: { id: entry.id }, props: { entry, previous: entries[i - 1], next: entries[i + 1] } }));
+}
+const { entry, previous, next } = Astro.props;
+const { Content, headings } = await render(entry);
+const related = entry.data.related && await getEntry('projects', entry.data.related);
+---
+<Article kind="notes" entry={entry} headings={headings} previous={previous} next={next} relatedTitle={related && related.data.title}><Content /></Article>

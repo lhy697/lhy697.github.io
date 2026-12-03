@@ -5,12 +5,10 @@ import InferenceFigure from '../components/InferenceFigure.astro';
 import Layout from '../layouts/Layout.astro';
 import SectionHead from '../components/SectionHead.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import PostRows from '../components/PostRows.astro';
 import ResearchTopics from '../components/ResearchTopics.astro';
 import { href, github, projectOrder } from '../site';
 const projects = await getCollection('projects');
-const featured = projectOrder.slice(0, 3).map((id) => projects.find((entry) => entry.id === id)!);
-const blog = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date);
+const featured = projectOrder.map((id) => projects.find((entry) => entry.id === id)!);
 ---
 <Layout title="刘浩宇 Harry Liu · 大模型推理与计算机系统">
   <div class="hero-field">
@@ -19,7 +17,7 @@ const blog = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data
         <h1 id="hero-title" data-hero>刘浩宇<span lang="en">Harry Liu</span></h1>
         <p class="identity-line" data-hero><GraduationCap size={19} strokeWidth={1.75} aria-hidden="true"/>西安电子科技大学 · 软件工程本科生</p>
         <p class="hero-intro" data-hero>我关注大模型推理系统的性能和可靠性。从实现小型 GPT、LLaMA 到用 SGLang 做单卡压测，我在研究一次请求的时间花在哪里，以及调度如何影响延迟和吞吐。</p>
-        <div class="hero-actions" data-hero><a class="button primary" href={href('projects/')}>查看研究项目 <ArrowUpRight size={17} aria-hidden="true"/></a><a class="text-link hero-github" href={github}><Github size={19} aria-hidden="true"/> GitHub</a></div>
+        <div class="hero-actions" data-hero><a class="button primary" href={href('projects/')}>查看研究项目 <ArrowUpRight size={17} aria-hidden="true"/></a><a class="button secondary" href={github}><Github size={19} aria-hidden="true"/> GitHub</a></div>
       </div>
       <InferenceFigure />
     </section>
@@ -31,11 +29,7 @@ const blog = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data
     </section>
     <section class="home-section" id="projects" aria-label="精选项目">
       <SectionHead english="Selected projects" title="精选项目" link={href('projects/')} linkText="全部项目" />
-      <div class="project-list">{featured.map((project) => <ProjectCard project={project} feature/>)}</div>
-    </section>
-    <section class="home-section" id="blog" aria-label="最近文章">
-      <SectionHead english="Writing" title="最近文章" link={href('blog/')} linkText="所有文章" />
-      <PostRows entries={blog.slice(0, 3)} />
+      <div class="project-list">{featured.map((project) => <ProjectCard project={project} />)}</div>
     </section>
     <section class="home-section about-section" id="about" aria-label="关于我">
       <SectionHead english="About" title="关于我" link={href('about/')} linkText="教育与经历" />

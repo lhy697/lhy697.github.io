@@ -1,13 +1,13 @@
 ---
 import { ArrowUpRight } from 'lucide-astro';
 import { dateLabel, href } from '../site';
-const { entries, kind = 'blog' } = Astro.props;
+const { entries } = Astro.props;
 ---
 <div class="post-list">
   {entries.map(({ id, data, body }) => (
-    <article class="post-row" data-entry data-category={data.category} data-tags={data.tags.join('|')} data-date={data.date.toISOString()}>
+    <article class="post-row">
       <time datetime={data.date.toISOString().slice(0, 10)}>{dateLabel(data.date)}</time>
-      <div><p class="post-category">{data.category}</p><h3><a href={href(`${kind}/${id}/`)}>{data.title}</a></h3><p>{data.description}</p>{kind === 'blog' && <ul class="tags" aria-label="标签">{data.tags.map((tag: string) => <li>{tag}</li>)}</ul>}</div>
+      <div><p class="post-category">{data.category}</p><h3><a href={href(`notes/${id}/`)}>{data.title}</a></h3><p>{data.description}</p></div>
       <span class="post-tail"><span>{Math.max(1, Math.ceil((body?.length ?? 0) / 430))} 分钟</span><ArrowUpRight size={20} aria-hidden="true"/></span>
     </article>
   ))}

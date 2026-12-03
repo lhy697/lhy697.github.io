@@ -1,5 +1,5 @@
 ---
-import { Github, Rss, ArrowUp } from 'lucide-astro';
+import { Github, ArrowUp } from 'lucide-astro';
 import Header from '../components/Header.astro';
 import { href, github, description as defaultDescription } from '../site';
 import '@fontsource-variable/inter/wght.css';
@@ -25,7 +25,6 @@ const image = Astro.site && new URL(href('images/inference-pipeline.webp'), Astr
     {image && <meta property="og:image" content={image} />}
     {image && <meta name="twitter:card" content="summary_large_image" />}
     <link rel="icon" type="image/svg+xml" href={href('favicon.svg')} />
-    <link rel="alternate" type="application/rss+xml" title="Harry Liu · 技术文章" href={href('rss.xml')} />
     <script is:inline>
       try { document.documentElement.dataset.theme = localStorage.getItem('harry-theme') === 'dark' ? 'dark' : 'light'; } catch {}
     </script>
@@ -38,7 +37,7 @@ const image = Astro.site && new URL(href('images/inference-pipeline.webp'), Astr
     <footer class="site-footer" data-pagefind-ignore>
       <div class="wrap footer-inner">
         <span>© 2026 刘浩宇 / Harry Liu</span>
-        <div><a href={github}><Github size={16}/> GitHub</a><a href={href('rss.xml')}><Rss size={16}/> RSS</a><a href="#top"><ArrowUp size={16}/> {lang === 'en' ? 'Back to top' : '回到顶部'}</a></div>
+        <div><a href={github}><Github size={16}/> GitHub</a><a href="#top"><ArrowUp size={16}/> {lang === 'en' ? 'Back to top' : '回到顶部'}</a></div>
       </div>
     </footer>
   </body>

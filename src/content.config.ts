@@ -7,7 +7,6 @@ const articles = z.object({
 });
 
 export const collections = {
-  blog: defineCollection({ loader: glob({ base: './src/content/blog', pattern: '**/*.md' }), schema: articles }),
   notes: defineCollection({ loader: glob({ base: './src/content/notes', pattern: '**/*.md' }), schema: articles }),
   projects: defineCollection({
     loader: glob({ base: './src/content/projects', pattern: '**/*.md' }),

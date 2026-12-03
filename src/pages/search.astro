@@ -4,14 +4,14 @@ import Layout from '../layouts/Layout.astro';
 import PageIntro from '../components/PageIntro.astro';
 import { href } from '../site';
 ---
-<Layout title="搜索 · 刘浩宇" description="搜索项目、文章和技术笔记。" noindex>
+<Layout title="搜索 · 刘浩宇" description="搜索项目和技术笔记。" noindex>
   <div class="wrap inner-page search-page" data-pagefind-ignore>
-    <PageIntro english="Search" title="站内搜索" description="搜索项目、技术文章和知识库正文。" />
+    <PageIntro english="Search" title="站内搜索" description="搜索项目和知识库正文。" />
     <form class="search-form" role="search" data-index={href('pagefind/pagefind.js')} data-base={href()} action={href('search/')}>
       <label class="sr-only" for="query">搜索关键词</label><input id="query" name="q" type="search" placeholder="例如 KV Cache 或 推理" autocomplete="off" required/><button class="button primary"><Search size={18}/> 搜索</button>
     </form>
     <p class="search-status" role="status" aria-live="polite"></p><ul class="search-results"></ul>
-    <noscript><p>站内全文搜索需要 JavaScript。你也可以直接浏览<a href={href('blog/')}>文章</a>和<a href={href('notes/')}>知识库</a>。</p></noscript>
+    <noscript><p>站内全文搜索需要 JavaScript。你也可以直接浏览<a href={href('notes/')}>知识库</a>。</p></noscript>
   </div>
 </Layout>
 <script>

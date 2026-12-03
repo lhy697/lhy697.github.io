@@ -1,6 +1,6 @@
 # 刘浩宇 · Harry Liu
 
-使用 Astro 构建的静态个人网站。项目、技术文章和知识库来自 `src/content/` 下的 Markdown 文件。
+使用 Astro 构建的静态个人网站。项目和知识库来自 `src/content/` 下的 Markdown 文件。
 
 ```bash
 npm ci
@@ -10,7 +10,7 @@ npm run check
 npm run preview
 ```
 
-全文搜索索引在构建时生成，使用 `npm run preview` 体验完整站点。新增文章时，可参考 `src/content/blog/kv-cache.md` 的元数据。首页项目顺序在 `src/site.ts`。
+全文搜索索引在构建时生成，使用 `npm run preview` 体验完整站点。新增技术笔记时，可参考 `src/content/notes/cache-paths.md` 的元数据。项目展示顺序在 `src/site.ts`。
 
 ## GitHub Pages
 

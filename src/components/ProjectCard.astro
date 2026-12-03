@@ -2,11 +2,11 @@
 import { ArrowUpRight } from 'lucide-astro';
 import ProjectArt from './ProjectArt.astro';
 import { href } from '../site';
-const { project, feature = false } = Astro.props;
+const { project } = Astro.props;
 const { id, data } = project;
 ---
-<a class:list={['project-card', { 'feature-card': feature }]} href={href(`projects/${id}/`)} data-reveal>
-  {feature && <ProjectArt id={id}/>} 
+<a class="project-card" href={href(`projects/${id}/`)} data-reveal>
+  <ProjectArt id={id}/>
   <div class="project-card-body">
     <span class="project-meta">{data.meta.split(' · ').slice(0, 2).join(' · ')}</span>
     <h3>{data.title}<ArrowUpRight size={21} aria-hidden="true"/></h3>

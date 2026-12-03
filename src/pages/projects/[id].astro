@@ -2,7 +2,6 @@
 import { getCollection, render } from 'astro:content';
 import Article from '../../layouts/Article.astro';
 import ProjectArt from '../../components/ProjectArt.astro';
-import { projectOrder } from '../../site';
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
   return projects.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
@@ -11,6 +10,6 @@ const { entry } = Astro.props;
 const { Content, headings } = await render(entry);
 ---
 <Article entry={entry} headings={headings} kind="projects">
-  {projectOrder.slice(0, 3).includes(entry.id) && <figure class="detail-figure"><ProjectArt id={entry.id}/><figcaption>{entry.id === 'sglang' ? '单卡实验固定输入 512 token、输出 128 token。C 为客户端并发上限。' : entry.id === 'mini-gpt' ? 'Transformer 前向路径示意。' : '设备驱动异常预测与恢复流程示意。'}</figcaption></figure>}
+  <figure class="detail-figure"><ProjectArt id={entry.id}/><figcaption>{entry.id === 'sglang' ? '单卡实验固定输入 512 token、输出 128 token。C 为客户端并发上限。' : entry.id === 'mini-gpt' ? 'Transformer 前向路径示意。' : '设备驱动异常预测与恢复流程示意。'}</figcaption></figure>
   <Content />
 </Article>
