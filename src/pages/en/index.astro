@@ -1,0 +1,19 @@
+---
+import { Github, ArrowUpRight } from 'lucide-astro';
+import Layout from '../../layouts/Layout.astro';
+import InferenceFigure from '../../components/InferenceFigure.astro';
+import { href, github } from '../../site';
+---
+<Layout lang="en" title="Harry Liu · LLM Inference & Computer Systems" description="Harry Liu is a software engineering undergraduate at Xidian University working on LLM inference and computer systems.">
+  <div class="hero-field">
+    <section class="wrap hero english-hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">Harry Liu</h1>
+        <p class="identity-line">Software engineering undergraduate · Xidian University</p>
+        <p class="hero-intro">I’m interested in LLM inference, AI infrastructure, and Linux systems. I’ve built small GPT and LLaMA models from scratch, verified a C forward pass against PyTorch, and benchmarked SGLang serving on a single GPU. I’m currently exploring how request scheduling and KV-cache management affect latency, throughput, and reliability.</p>
+        <div class="hero-actions"><a class="button primary" href={href('projects/')}>Research projects <ArrowUpRight size={17} aria-hidden="true"/></a><a class="text-link hero-github" href={github}><Github size={19} aria-hidden="true"/> GitHub</a></div>
+      </div>
+      <InferenceFigure english />
+    </section>
+  </div>
+</Layout>

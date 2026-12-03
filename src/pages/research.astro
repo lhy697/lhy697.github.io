@@ -1,0 +1,19 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import ResearchTopics from '../components/ResearchTopics.astro';
+---
+<Layout title="研究方向 · 刘浩宇" description="大模型推理、KV Cache 与系统可靠性。">
+  <div class="wrap inner-page" data-pagefind-body>
+    <PageIntro english="Research" title="研究方向" description="我关注大模型推理服务如何在有限 GPU 资源下兼顾吞吐、响应速度和可靠性。目前的工作从建立可重复的性能基线开始。" />
+    <ResearchTopics />
+    <div class="prose research-details">
+      <h2>推理性能与调度</h2>
+      <p>第一组 SGLang 基线实验已完成。我分别观察首 token 延迟（TTFT）、首 token 之后的平均生成间隔（TPOT）、请求完成时间，以及单位时间处理的请求数和生成的 token 数。接下来准备调整 Chunked Prefill 设置，并结合批次日志检查长输入与正在生成的请求如何交错执行。</p>
+      <h2>KV Cache 与关键状态保护</h2>
+      <p>我在 Mini LLaMA 上实现了动态追加和预分配两种 KV Cache，并做过 KV 头数、低精度存储和局部缓存恢复实验。接下来希望量化推理状态的保留、压缩与重建成本。</p>
+      <h2>能效与服务质量</h2>
+      <p>我对 Dense 与 MoE 模型的推理开销、GPU 利用率和能效感兴趣。也希望把服务质量目标（SLO）纳入调度实验，观察首 token 延迟和生成间隔受限时，系统能稳定服务多少请求。</p>
+    </div>
+  </div>
+</Layout>

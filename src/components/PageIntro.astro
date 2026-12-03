@@ -1,0 +1,8 @@
+---
+const { title, english, description } = Astro.props;
+---
+<header class="page-intro">
+  <p class="eyebrow" lang="en">{english}</p><h1>{title}</h1>
+  {description && <p class="lede">{description}</p>}
+  <slot />
+</header>

@@ -1,0 +1,16 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { projectOrder } from '../../site';
+const entries = await getCollection('projects');
+const projects = projectOrder.map((id) => entries.find((entry) => entry.id === id)!);
+---
+<Layout title="项目与实验 · 刘浩宇" description="查看 Mini-GPT、SGLang、openKylin 和其他工程实践。">
+  <div class="wrap inner-page" data-pagefind-body>
+    <PageIntro english="Projects" title="项目与实验" description="从模型实现、推理服务压测到 Linux 系统可靠性。" />
+    <div class="project-grid">{projects.slice(0, 3).map((project) => <ProjectCard project={project} feature />)}</div>
+    <details class="more-projects" open><summary>更多项目</summary><div class="project-grid">{projects.slice(3).map((project) => <ProjectCard project={project} />)}</div></details>
+  </div>
+</Layout>

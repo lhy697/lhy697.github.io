@@ -1,0 +1,12 @@
+---
+import { Github, ArrowUpRight } from 'lucide-astro';
+import Layout from '../layouts/Layout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { github } from '../site';
+---
+<Layout title="联系 · 刘浩宇" description="从 GitHub 联系刘浩宇，交流大模型推理、Linux 系统或算法项目。">
+  <div class="wrap inner-page" data-pagefind-body>
+    <PageIntro english="Contact" title="欢迎交流" description="如果你在做大模型推理、Linux 系统或算法相关的项目，欢迎交流实验方法、代码实现和踩坑经验。对站上的项目有建议，也欢迎从 GitHub 找到我。" />
+    <a class="button primary" href={github}><Github size={19}/> GitHub · lhy697 <ArrowUpRight size={17}/></a>
+  </div>
+</Layout>

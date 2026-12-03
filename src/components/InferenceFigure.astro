@@ -1,0 +1,15 @@
+---
+import { href } from '../site';
+const { english = false } = Astro.props;
+---
+<figure class="hero-figure" data-hero-visual>
+  <div class="hero-art" data-spotlight>
+    <img src={href('images/inference-pipeline.webp')}
+      srcset={`${href('images/inference-pipeline-small.webp')} 600w, ${href('images/inference-pipeline.webp')} 1080w`}
+      sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1240px) 48vw, 570px"
+      width="1080" height="720" fetchpriority="high" decoding="async"
+      alt={english ? 'Concept illustration of three computing modules and token blocks connected by blue traces' : '三个计算模块与 token 方块通过蓝色线路连接的大模型推理概念图'}/>
+    <div class="hero-glow" aria-hidden="true"></div>
+  </div>
+  <figcaption><span>{english ? 'LLM inference pipeline illustration' : '大模型推理流程示意图'}</span><span lang="en">Prefill / Decode</span></figcaption>
+</figure>

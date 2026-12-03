@@ -1,0 +1,18 @@
+---
+const { id } = Astro.props;
+const pipeline = id === 'mini-gpt' ? ['Token', 'Embedding', 'Attention', 'Logits'] : ['系统日志', '异常分析', '故障预测', '恢复策略'];
+---
+<div class:list={['project-art', `art-${id}`]} aria-hidden="true" data-pagefind-ignore>
+  {id === 'sglang' ? (
+    <div class="chart-art">
+      <span>OUTPUT THROUGHPUT <small>token/s</small></span>
+      <div class="chart-row"><span>C=1</span><i data-chart-bar style="--bar:9.72%"></i><b>103.97</b></div>
+      <div class="chart-row"><span>C=16</span><i data-chart-bar style="--bar:100%"></i><b>1,069.87</b></div>
+    </div>
+  ) : (
+    <div class="diagram-art">
+      <span>{id === 'mini-gpt' ? 'TRANSFORMER FORWARD PASS' : 'DRIVER RECOVERY PIPELINE'}</span>
+      <div class="pipeline">{pipeline.map((step, index) => <><b>{step}</b>{index < pipeline.length - 1 && <i></i>}</>)}</div>
+    </div>
+  )}
+</div>

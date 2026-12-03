@@ -1,0 +1,65 @@
+---
+import { Search } from 'lucide-astro';
+import Layout from '../layouts/Layout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { href } from '../site';
+---
+<Layout title="搜索 · 刘浩宇" description="搜索项目、文章和技术笔记。" noindex>
+  <div class="wrap inner-page search-page" data-pagefind-ignore>
+    <PageIntro english="Search" title="站内搜索" description="搜索项目、技术文章和知识库正文。" />
+    <form class="search-form" role="search" data-index={href('pagefind/pagefind.js')} data-base={href()} action={href('search/')}>
+      <label class="sr-only" for="query">搜索关键词</label><input id="query" name="q" type="search" placeholder="例如 KV Cache 或 推理" autocomplete="off" required/><button class="button primary"><Search size={18}/> 搜索</button>
+    </form>
+    <p class="search-status" role="status" aria-live="polite"></p><ul class="search-results"></ul>
+    <noscript><p>站内全文搜索需要 JavaScript。你也可以直接浏览<a href={href('blog/')}>文章</a>和<a href={href('notes/')}>知识库</a>。</p></noscript>
+  </div>
+</Layout>
+<script>
+  type Result = { url: string; excerpt: string; meta: { title: string } };
+  type SearchIndex = { options: (settings: { baseUrl: string }) => Promise<void>; search: (term: string) => Promise<{ results: { data: () => Promise<Result> }[] }> };
+  const form = document.querySelector<HTMLFormElement>('.search-form')!;
+  const input = form.querySelector('input')!;
+  const status = document.querySelector('.search-status')!;
+  const results = document.querySelector('.search-results')!;
+  let index: Promise<SearchIndex> | undefined;
+  let request = 0;
+  async function search() {
+    const query = input.value.trim();
+    const current = ++request;
+    results.replaceChildren();
+    if (!query) { status.textContent = '请输入搜索关键词。'; return; }
+    status.textContent = '正在搜索…';
+    try {
+      index ??= import(/* @vite-ignore */ form.dataset.index!).then(async (pagefind: SearchIndex) => {
+        await pagefind.options({ baseUrl: form.dataset.base! });
+        return pagefind;
+      });
+      const { results: matches } = await (await index).search(query);
+      const entries = await Promise.all(matches.slice(0, 20).map((match) => match.data()));
+      if (current !== request) return;
+      status.textContent = matches.length > 20 ? `找到 ${matches.length} 项，显示前 20 项。` : `找到 ${matches.length} 项。`;
+      for (const entry of entries) {
+        const row = document.createElement('li');
+        const link = document.createElement('a');
+        const excerpt = document.createElement('p');
+        link.href = entry.url;
+        link.textContent = entry.meta.title;
+        excerpt.textContent = new DOMParser().parseFromString(entry.excerpt, 'text/html').body.textContent;
+        row.append(link, excerpt);
+        results.append(row);
+      }
+    } catch {
+      index = undefined;
+      if (current === request) status.textContent = '暂时无法载入搜索索引，请重试。';
+    }
+  }
+  input.value = new URLSearchParams(location.search).get('q') ?? '';
+  if (input.value) void search();
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const url = new URL(location.href);
+    url.searchParams.set('q', input.value.trim());
+    history.replaceState(null, '', url);
+    void search();
+  });
+</script>

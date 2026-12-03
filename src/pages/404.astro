@@ -1,0 +1,11 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { href } from '../site';
+---
+<Layout title="页面未找到 · 刘浩宇" noindex>
+  <div class="wrap inner-page">
+    <PageIntro english="404" title="页面未找到" description="这个页面可能已移动。你可以返回首页，或去项目页看看。" />
+    <div class="hero-actions"><a class="button primary" href={href()}>返回首页</a><a class="button secondary" href={href('projects/')}>查看项目</a></div>
+  </div>
+</Layout>

@@ -1,0 +1,16 @@
+---
+import { ArrowUpRight } from 'lucide-astro';
+import ProjectArt from './ProjectArt.astro';
+import { href } from '../site';
+const { project, feature = false } = Astro.props;
+const { id, data } = project;
+---
+<a class:list={['project-card', { 'feature-card': feature }]} href={href(`projects/${id}/`)} data-reveal>
+  {feature && <ProjectArt id={id}/>} 
+  <div class="project-card-body">
+    <span class="project-meta">{data.meta.split(' · ').slice(0, 2).join(' · ')}</span>
+    <h3>{data.title}<ArrowUpRight size={21} aria-hidden="true"/></h3>
+    <p>{data.description}</p>
+    <ul class="tags" aria-label="技术栈">{data.tags.map((tag: string) => <li>{tag}</li>)}</ul>
+  </div>
+</a>

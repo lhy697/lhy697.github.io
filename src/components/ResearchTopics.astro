@@ -1,0 +1,18 @@
+---
+import { Activity, Layers3, Gauge, ArrowUpRight } from 'lucide-astro';
+import { href } from '../site';
+const topics = [
+  { icon: Activity, id: 'scheduling', title: '推理性能与调度', english: 'LLM Inference', text: '用 SGLang 建立可重复的性能基线，观察请求长度、并发与批处理如何影响吞吐和首 token 延迟。', path: 'projects/sglang/', link: 'SGLang 性能实验' },
+  { icon: Layers3, id: 'cache', title: 'KV Cache 与状态保护', english: 'AI Infrastructure', text: '对照动态与预分配缓存，探索在给定显存与延迟预算下，哪些状态值得保留、压缩或重建。', path: 'projects/mini-gpt/', link: 'Mini-GPT 项目' },
+  { icon: Gauge, id: 'efficiency', title: '能效与服务质量', english: 'Reliability & Efficiency', text: '关注 Dense 与 MoE 推理开销、GPU 利用率，以及服务质量约束下系统能稳定处理多少请求。', path: 'blog/serving-concurrency/', link: '吞吐与延迟笔记' },
+];
+---
+<div class="research-grid">
+  {topics.map(({ icon: Icon, id, title, english, text, path, link }) => (
+    <article class="research-topic" id={id} data-reveal>
+      <div class="research-icon"><Icon size={23} strokeWidth={1.7} /></div>
+      <p class="topic-en" lang="en">{english}</p><h3>{title}</h3><p>{text}</p>
+      <a href={href(path)} class="text-link">{link}<ArrowUpRight size={16} aria-hidden="true"/></a>
+    </article>
+  ))}
+</div>
