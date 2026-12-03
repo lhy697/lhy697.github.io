@@ -8,20 +8,20 @@ import { GraduationCap } from 'lucide-astro';
     <PageIntro english="About" title="关于我" description="刘浩宇 / Harry Liu · 软件工程本科生" />
     <div class="about-layout">
       <div class="prose">
-        <h2>从算法竞赛到推理系统</h2>
-        <p>我叫刘浩宇，英文名 Harry Liu，网上也用过「暮玥」这个名字。2025 年进入西安电子科技大学计算机科学与技术学院，在软件工程卓越班学习。</p>
-        <p>我最早从算法竞赛接触计算机，大学里逐渐把兴趣延伸到 Linux 和计算机系统。做驱动自愈项目时，我开始关注系统如何记录一次故障、如何定位异常，以及恢复措施该怎样验证。现在，我在实验室做大模型推理系统相关实践，先从模型实现、基准测试和性能分析做起。</p>
-        <p>我习惯把复杂问题拆开验证。写 Mini-GPT 时，我先对齐张量和计算结果，再接上训练与生成，最后比较不同缓存策略的耗时。做推理服务实验时，我会保留配置、逐请求数据和运行日志，方便回头检查一条结论是怎么得到的。</p>
+        <h2>教育背景与研究兴趣</h2>
+        <p>刘浩宇（Harry Liu，网名「暮玥」）于 2025 年进入西安电子科技大学计算机科学与技术学院，现为软件工程卓越班本科生。</p>
+        <p>早期通过程序设计竞赛积累算法实践经验，随后参与 openKylin 驱动异常预测与自愈项目，关注故障日志分析、异常定位和恢复策略验证。目前参与大模型推理系统相关实验室实践，主要开展模型实现、推理基准测试和性能分析。</p>
+        <p>在 Mini-GPT 项目中，实现了模型训练与生成流程，逐层校验计算结果，并比较不同 KV 缓存策略的耗时。SGLang 推理基准实验保留了实验配置、逐请求测量数据和运行日志，以支持结果复核与实验复现。</p>
         <h2>教育与经历</h2>
         <dl class="timeline-list">
-          <div><dt>2026 年 11 月至今</dt><dd><strong>大模型推理系统实验室实践</strong><p>搭建 SGLang 推理基准，分析延迟和吞吐，学习分块预填充与请求调度。</p></dd></div>
-          <div><dt>2025 年 11 月—2026 年 8 月</dt><dd><strong>openKylin 驱动异常预测与自愈</strong><p>后任三人团队负责人，参与整体架构、核心开发和测试验证。</p></dd></div>
+          <div><dt>2026 年 11 月至今</dt><dd><strong>大模型推理系统实验室实践</strong><p>搭建基于 SGLang 的推理基准测试环境，分析延迟和吞吐量，考察分块预填充与请求调度机制。</p></dd></div>
+          <div><dt>2025 年 11 月—2026 年 8 月</dt><dd><strong>openKylin 驱动异常预测与自愈</strong><p>项目期间担任三人团队负责人，参与架构设计、核心功能开发与测试验证。</p></dd></div>
           <div><dt>2025 年至今</dt><dd><strong>西安电子科技大学</strong><p>计算机科学与技术学院 · 软件工程卓越班。曾担任班级学习委员。</p></dd></div>
         </dl>
         <h2>技术实践</h2>
         <ul><li>编程与算法：C、C++、Python，数据结构、图算法和动态规划。</li><li>模型与推理：PyTorch、Transformer、KV Cache 和 SGLang。</li><li>Linux 与系统调试：Ubuntu、Docker、SSH、QEMU、journalctl、kprobe 和 Sanitizer。</li><li>数据与实验：NumPy、pandas、SciPy 和 Matplotlib。</li></ul>
         <h2>竞赛经历</h2>
-        <p>我的竞赛经历主要集中在程序设计和数学建模，也持续参与 ICPC、CCPC 等赛事的训练和比赛。</p>
+        <p>竞赛经历涵盖程序设计与数学建模，持续参与 ICPC、CCPC 等程序设计赛事的训练与竞赛。</p>
       </div>
       <aside class="profile-panel"><GraduationCap size={26} /><h2>西安电子科技大学</h2><p>计算机科学与技术学院<br/>软件工程卓越班 · 2025 级</p><ul class="tags"><li>大模型推理</li><li>AI Infra</li><li>Linux 系统</li></ul></aside>
     </div>

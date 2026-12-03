@@ -9,6 +9,7 @@
   --accent-soft: #eaf3ff;
   --blue-field: #f3f8ff;
   --hero-field: #edf5ff;
+  --home-glow: #b8d7ff;
   --grid-dot: #6491cb40;
   --chart-blue: #3871bc;
   --button: #2056a6;
@@ -37,6 +38,7 @@
   --accent-soft: #1e3658;
   --blue-field: #13223a;
   --hero-field: #142745;
+  --home-glow: #244674;
   --grid-dot: #80acf93b;
   --chart-blue: #87b9ff;
   --button: #9ec5ff;
@@ -52,6 +54,17 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-padding-top: calc(var(--header-size) + 18px); }
 body { margin: 0; background: var(--bg); background-image: radial-gradient(ellipse at 10% 5%, var(--accent-soft), transparent 33rem), radial-gradient(ellipse at 88% 52%, var(--blue-field), transparent 42rem); color: var(--ink); font-size: 1rem; line-height: 1.65; }
+.home-page {
+  --gradient-space: ;
+  background-image:
+    radial-gradient(ellipse at 88% 13% var(--gradient-space), var(--home-glow), transparent 72%),
+    linear-gradient(180deg var(--gradient-space), var(--hero-field) 14%, var(--bg) 94%);
+  background-size: 100% clamp(44rem, 95svh, 60rem);
+  background-repeat: no-repeat;
+}
+@supports (background: linear-gradient(in oklab, white, black)) {
+  .home-page { --gradient-space: in oklab; }
+}
 main { min-height: calc(100svh - 156px); }
 a { color: inherit; text-decoration: none; }
 button, input, select { font: inherit; }
@@ -82,7 +95,7 @@ figure, h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
 .theme-button .sun, [data-theme='dark'] .theme-button .moon, .menu-button, .menu-close { display: none; }
 [data-theme='dark'] .theme-button .sun { display: block; }
 /* The illustration moves separately from the dot field and the text. */
-.hero-field { position: relative; isolation: isolate; overflow: clip; background: var(--hero-field); border-bottom: 1px solid var(--line); }
+.hero-field { position: relative; isolation: isolate; overflow: clip; }
 .hero-field::before { content: ''; position: absolute; z-index: -1; inset: -40px -30px; background-image: radial-gradient(circle, var(--grid-dot) 1px, transparent 1.5px); background-size: 22px 22px; mask-image: linear-gradient(104deg, transparent 25%, #000 61%); }
 .hero { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(34px, 5.8vw, 82px); padding-block: clamp(60px, 6.7vw, 96px) clamp(49px, 5.7vw, 80px); }
 .hero-copy { min-width: 0; }

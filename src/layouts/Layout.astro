@@ -5,7 +5,7 @@ import { href, github, description as defaultDescription } from '../site';
 import '@fontsource-variable/inter/wght.css';
 import '@fontsource/jetbrains-mono/latin-400.css';
 import '../styles/site.css';
-const { title, description = defaultDescription, lang = 'zh-CN', article = false, noindex = false } = Astro.props;
+const { title, description = defaultDescription, lang = 'zh-CN', article = false, noindex = false, home = false } = Astro.props;
 const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
 const image = Astro.site && new URL(href('images/inference-pipeline.webp'), Astro.site);
 ---
@@ -29,7 +29,7 @@ const image = Astro.site && new URL(href('images/inference-pipeline.webp'), Astr
       try { document.documentElement.dataset.theme = localStorage.getItem('harry-theme') === 'dark' ? 'dark' : 'light'; } catch {}
     </script>
   </head>
-  <body>
+  <body class:list={{ 'home-page': home }}>
     <a class="skip" href="#main">{lang === 'en' ? 'Skip to content' : '跳到正文'}</a>
     <Header lang={lang} />
     {article && <div class="reading-progress" aria-hidden="true"></div>}

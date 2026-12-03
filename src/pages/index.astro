@@ -10,13 +10,13 @@ import { href, github, projectOrder } from '../site';
 const projects = await getCollection('projects');
 const featured = projectOrder.map((id) => projects.find((entry) => entry.id === id)!);
 ---
-<Layout title="刘浩宇 Harry Liu · 大模型推理与计算机系统">
+<Layout home title="刘浩宇 Harry Liu · 大模型推理与计算机系统">
   <div class="hero-field">
     <section class="wrap hero" aria-labelledby="hero-title">
       <div class="hero-copy">
         <h1 id="hero-title" data-hero>刘浩宇<span lang="en">Harry Liu</span></h1>
         <p class="identity-line" data-hero><GraduationCap size={19} strokeWidth={1.75} aria-hidden="true"/>西安电子科技大学 · 软件工程本科生</p>
-        <p class="hero-intro" data-hero>我关注大模型推理系统的性能和可靠性。从实现小型 GPT、LLaMA 到用 SGLang 做单卡压测，我在研究一次请求的时间花在哪里，以及调度如何影响延迟和吞吐。</p>
+        <p class="hero-intro" data-hero>研究兴趣包括大模型推理系统、AI 基础设施与 Linux 系统。目前主要开展大模型推理性能评估，分析请求调度与 KV 缓存管理对延迟和吞吐量的影响。</p>
         <div class="hero-actions" data-hero><a class="button primary" href={href('projects/')}>查看研究项目 <ArrowUpRight size={17} aria-hidden="true"/></a><a class="button secondary" href={github}><Github size={19} aria-hidden="true"/> GitHub</a></div>
       </div>
       <InferenceFigure />
@@ -33,7 +33,7 @@ const featured = projectOrder.map((id) => projects.find((entry) => entry.id === 
     </section>
     <section class="home-section about-section" id="about" aria-label="关于我">
       <SectionHead english="About" title="关于我" link={href('about/')} linkText="教育与经历" />
-      <p>我在西安电子科技大学软件工程卓越班学习。最早从算法竞赛接触计算机，后来把兴趣延伸到 Linux 和计算机系统。做项目时，我习惯把复杂问题拆开验证，并保留配置、数据和运行日志，方便回头检查一条结论是怎么得到的。</p>
+      <p>刘浩宇（Harry Liu），西安电子科技大学计算机科学与技术学院软件工程卓越班 2025 级本科生。技术实践涵盖 Transformer 模型实现、SGLang 推理服务性能评估与 Linux 系统可靠性。</p>
     </section>
     <section class="contact-band" id="contact" aria-labelledby="contact-title" data-reveal>
       <div><h2 id="contact-title">欢迎交流</h2><p>大模型推理、Linux 系统与算法相关的项目，欢迎在 GitHub 上交流。</p></div>
