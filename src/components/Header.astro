@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import { Github, Search, Sun, Moon, Menu, X } from 'lucide-astro';
+import avatar from '../assets/avatar.jpg';
 import { href, github, navigation } from '../site';
 const { lang } = Astro.props;
 const current = Astro.url.pathname;
@@ -7,7 +9,8 @@ const current = Astro.url.pathname;
 <header class="site-header" data-pagefind-ignore>
   <div class="wrap header-inner">
     <a class="wordmark" href={href()} aria-label="刘浩宇 · Harry Liu">
-      <span class="monogram" aria-hidden="true">HL<span>.</span></span><span>Harry Liu</span>
+      <Image src={avatar} alt="" class="wordmark-avatar" width={37} height={37} densities={[1, 2, 3]} loading="eager" />
+      <span>Harry Liu</span>
     </a>
     <nav id="main-nav" class="main-nav" aria-label={lang === 'en' ? 'Main navigation' : '主导航'}>
       {navigation.map(([label, path, english]) => {
